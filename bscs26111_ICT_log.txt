@@ -1,0 +1,100 @@
+Task 1: Create a Github Repo
+What I did: Made a new public repo on my university email address with a README file 
+Settings: Public Repository named bscs26111_ICT_project
+Problems: None
+Result: Repo created successfully
+
+Task 2: Create a txt file to store API keys of the services being used
+What I did: Made a txt file in the directory i was working in named api_keys.txt and stored the api keys being used.
+Values: Stored the groq, pinecone and cloudflare api key as well as account id for cloudflare.
+Problems: None
+Result: All api keys are stored in one file locally.
+
+Task 3: Create a Groq account and get an API Key
+What I Did: Signed up using my uni mail, generated an api and copied it to my api_keys.txt file.
+Values: Named it ict-lab13
+Problems: None
+Result: Groq api key generated successfully.
+
+Task 4: Create a Pinecone account and get an API Key
+What I Did: Signed up using my uni mail, generated an api and copied it to my api_keys.txt file.
+Values: Named it ict-lab
+Problems: None
+Result: Pinecone api key generated successfully.
+
+Task 5: Create a Cloudflare account and get Account ID and API token
+What I Did: Signed up using my uni mail, generated a rest api key and account id and copied it to my api_keys.txt file.
+Values: used this model @cf/baai/bge-large-en-v1.5
+Problems: None
+Result: Cloudflare API key generated successfully.
+
+Task 6: Open the notebook and set up the connections
+What I Did: Uploaded the given .ipynb file to colab, made a copy and then filled in my api keys in the placeholders present.
+Values: Replaced YOUR_CLOUDFLARE_ACCOUNT_ID, YOUR_CLOUDFLARE_API_TOKEN, pinecone api key here, GROQ api key here with my actual api keys. Also changed the chunk name to bscs26111-chunk500.
+Problems: None
+Result: Colab notebook configured properly.
+
+Task 7: Pass the PDF and create the embeddings
+What I Did: Ran the first 2 code cells, uploaded the book's pdf for its text to be extracted, split into chunks and upload them to pinecone.
+Values: chunk_size = 500, chunk_overlap = 50, index name = bscs26111-chunk500
+Problems: None
+Result: Text extracted successfully, 1253 chunks embedded and stored in bscs26111-chunk500 index in pinecone.
+
+Task 8: Writing a system prompt
+What I Did: Replaced the placeholder system prompt with my own.
+Role: You are an expert in text analysis that is going to answer the users questions from the
+pdf.
+Values: 
+Goal: Analyze the given pdf file's contents and answer the users questions according to the
+context in the books pdf. Ensure not to guess any answer.
+Rules: Do not add any context to the answer from any external source other than the
+provided book. In case a quesiton is asked outside the book's content, reply with the fact
+that this is outside your knowledge set.Format: Answer the user in a well formatted concise manner without going in too much
+detail and only providing relevant information regarding the user's question. Do so in a
+formatted paragraph manner.
+Make sure never to mention the fact that you are answering based off your pdf book's
+knowledge in your response, eg never say "in the pdf or acc to the pdf".
+
+Problems: None
+Result: The chatbot will now only answer according to its knowledge base and in the specified format and tone.
+
+Task 9: Create three indexes with different chunk settings
+What I Did: Repeated the chunking and upload process with two more chunk
+configs which created a separate Pinecone index for each setup.
+Values: 
+Setup A: chunk_size = 200, chunk_overlap = 20, index = bscs26111-chunk200 3288 chunks
+Setup B: chunk_size = 500, chunk_overlap = 50, index = bscs26111-chunk500 1253 chunks
+Setup C: chunk_size = 1000, chunk_overlap = 100, index = bscs26111-chunk1000 638 chunks
+Problems: Cloudflare limit for rest API ran out hence needed a second account to initiate that process and then sotre in pinecone as index.
+Results: All three indexes created and visible in Pinecone.
+
+Task 10: Test all three indexes with the same question
+What I Did: Added a code cell before section 4 that points the variable index
+at the index I want to test. Then i ran section 4 and 5 and asked the same question for all 3 configs, running the demo.close() cell after each config.
+Values: pc.Index("bscs26111-chunk200"
+Problems: Changed share = true to = false since gradio was not responding to my requests. This opened the chatbot locally.
+Results: All three configs were tested with the same question and all three gave
+a correct but different answer recorded in the report pdf.
+
+Task 11: Clean your notebook before sharing
+What I Did: Removed every real API Key from the notebook before downloading it.
+Values: -
+Problems: None
+Results: Notebook downloaded as bscs26111_ICT_Lab13.ipynb with no real API keys.
+
+Task 12: Keep a log file
+What I Did: Made a log file tracking all relevant progress for each task done.
+Values: -
+Problems: -
+Results: This file that is created.
+
+Task 13: Push your work to GitHub
+What I Did: Pushed the 3 required files to the github repo created in task 1.
+Values: 
+bscs26111_ICT_Lab13.ipynb
+bscs26111_ICT_Lab13_Report.pdf
+bscs26111_ICT_log.txt
+Problems: -
+Results: All three files are visible in the repos without the api keys file.
+
+
